@@ -1,0 +1,72 @@
+{
+ "model_type": "keras_gru_ensemble",
+ "lookback_hours": 168,
+ "horizon_hours": 24,
+ "weather_columns": [
+  "temp_f",
+  "dewpoint_f",
+  "rel_humidity_pct",
+  "wind_speed_mph",
+  "cloud_cover_pct"
+ ],
+ "load_mean": 3042.5793675031723,
+ "load_std": 684.1604334777858,
+ "weather_mean": {
+  "temp_f": 54.58259303230032,
+  "dewpoint_f": 42.13143652515658,
+  "rel_humidity_pct": 66.006038400131,
+  "wind_speed_mph": 7.334101608875425,
+  "cloud_cover_pct": 61.48970401604782
+ },
+ "weather_std": {
+  "temp_f": 17.991730178298784,
+  "dewpoint_f": 18.518688967272805,
+  "rel_humidity_pct": 19.98509216697016,
+  "wind_speed_mph": 5.040523305047577,
+  "cloud_cover_pct": 34.95054240402305
+ },
+ "range_method": "lstm_quantiles_pooled",
+ "range_widen": 1.2,
+ "quantiles": [
+  0.025,
+  0.075,
+  0.125,
+  0.175,
+  0.225,
+  0.275,
+  0.325,
+  0.375,
+  0.425,
+  0.475,
+  0.525,
+  0.575,
+  0.625,
+  0.675,
+  0.725,
+  0.775,
+  0.825,
+  0.875,
+  0.925,
+  0.975
+ ],
+ "hrrr_runs": 3,
+ "trained_at": "2026-11-29T18:25:41Z",
+ "tuned_network": "GRU_conv32_layers1_units64_drop0.0 x3 seed ensemble, trained on HRRR forecasts as issued",
+ "validation": "early stopping on Oct 15 2025 - Jan 15 2026 (newest HRRR run); cold-season weights 3x / shoulder 1.5x; final refit on all data, epochs = best x 1.1",
+ "real_test_cold_2025_hrrr_pooled": {
+  "range_widen": 1.2,
+  "CRPS skill": 0.761,
+  "CRPS (MW)": 53.6,
+  "inside (%)": 82.5,
+  "width (MW)": 278,
+  "previous_obs_trained_ensemble_CRPS": 60.9
+ },
+ "card_updated_at": "2026-11-29T18:02:13Z",
+ "widen_note": "1.4 -> 1.2 after 4 days live (Nov 24-29, no Thanksgiving Thu/Fri): 88% inside -> ~82%",
+ "weather_in_training": "HRRR as issued: the 3 newest runs usable at each issue hour (2023-01 to 2026-10-15), not observed weather",
+ "recent_check_nov_2026_nws": {
+  "new_CRPS": 55.5,
+  "previous_CRPS": 58.9
+ },
+ "trained_on_machine": "local Mac (Keras 3.15.1, same as forecast-24h-dl)"
+}
